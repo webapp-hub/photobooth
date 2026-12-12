@@ -84,7 +84,7 @@ async function run() {
   if (!list.ok || !list.files.length) return message('รูปกำลังอัปโหลด', 'รอสักครู่ หน้านี้จะลองใหม่เองทุก 20 วินาที', true);
   main.innerHTML = '<h1>รูปของคุณ</h1><p class="sub">บันทึกเก็บไว้ได้เลย</p>';
   const boxes = list.files.map(name => {
-    const label = name === 'print.jpg' ? 'รูปที่พิมพ์' : 'รูปที่ ' + name.replace(/\D/g, '');
+    const label = name === 'print.jpg' ? 'รูปที่พิมพ์' : name === 'print-clean.jpg' ? 'รูปที่พิมพ์ (ไม่มี QR)' : 'รูปที่ ' + name.replace(/\D/g, '');
     const box = document.createElement('article');
     box.className = 'photo';
     box.innerHTML = `<img alt="${label}"><div class="bar"><b>${label}</b><a class="btn" aria-disabled="true" download="${id}-${name}">${DL}บันทึก</a></div>`;
